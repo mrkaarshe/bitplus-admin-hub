@@ -1,0 +1,7 @@
+# Everything together. Each part also runs alone from its own folder.
+name: bitplus
+include:
+  - backend/docker-compose.yml
+  - admin-hub/docker-compose.yml
+  - bitplus-app/docker-compose.yml
+  - landing-page/docker-compose.yml

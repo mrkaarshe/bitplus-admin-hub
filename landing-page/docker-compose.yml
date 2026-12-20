@@ -1,0 +1,14 @@
+services:
+  landing-page:
+    build: .
+    environment:
+      BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:8080}
+      APP_URL: ${APP_URL:-http://localhost:8090}
+      APK_URL: ${APK_URL:-}
+      CONTACT_PHONE: ${CONTACT_PHONE:-}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    ports:
+      - "${LANDING_PORT:-8000}:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

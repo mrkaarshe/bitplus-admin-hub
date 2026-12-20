@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+.dart_tool
+.idea
+.flutter-plugins*
+build
+android
+ios
+test
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md

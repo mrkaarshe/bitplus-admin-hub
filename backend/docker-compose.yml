@@ -1,0 +1,38 @@
+services:
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      # Inside Docker the port is fixed and the database is the "db" service.
+      PORT: "8080"
+      DATABASE_URL: postgres://bitplus:${POSTGRES_PASSWORD}@db:5432/bitplus?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in backend/.env}
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - ./secrets:/secrets:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: bitplus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in backend/.env}
+      POSTGRES_DB: bitplus
+    ports:
+      # Reachable from this computer only.
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bitplus -d bitplus"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  db:

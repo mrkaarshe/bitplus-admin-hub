@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+bin
+secrets
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+Makefile

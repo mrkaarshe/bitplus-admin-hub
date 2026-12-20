@@ -1,0 +1,34 @@
+Column(children: [
+                            TextFormField(
+                                keyboardType: TextInputType.multiline,
+                                maxLines: null,
+                                readOnly: true,
+                                controller: TextEditingController(
+                                    text: bitExchangeController
+                                        .bitPlusConfig!.usdtToken),
+                                onChanged: (v) => {
+                                      bitExchangeController
+                                          .exchangeJson["to_number"] = v,
+                                      bitExchangeController.update(),
+                                    },
+                                decoration: InputDecoration(
+                                    fillColor: Get.isDarkMode
+                                        ? BColors.dark
+                                        : BColors.white,
+                                    filled: true,
+                                    hintText: bitExchangeController
+                                        .exchangeJson["to_number"],
+                                    label: Text("Our USDT Token"),
+                                    suffixIcon: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: IconButton(
+                                          onPressed: () async {
+                                            await Clipboard.setData(
+                                                ClipboardData(
+                                                    text: bitExchangeController
+                                                        .bitPlusConfig!
+                                                        .usdtToken));
+                                          },
+                                          icon: Icon(Icons.copy)),
+                                    ))),
+                          ]),

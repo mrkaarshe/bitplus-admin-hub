@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "15510362241",
+    "project_id": "bitplus-8a35e",
+    "storage_bucket": "bitplus-8a35e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:15510362241:android:ff76e782ebac42e7f3d580",
+        "android_client_info": {
+          "package_name": "dev.jaycon.bitplus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUMgfH0R22wzs3_QoZaFEkcNETTZZUTw8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

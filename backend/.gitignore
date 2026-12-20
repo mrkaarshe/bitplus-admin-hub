@@ -1,0 +1,5 @@
+.env
+/bin/
+/secrets/*
+!/secrets/.gitkeep
+*firebase-adminsdk*.json

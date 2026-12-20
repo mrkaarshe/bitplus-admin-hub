@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        API_URL: ${API_URL:-http://localhost:8080}
+    ports:
+      - "${APP_PORT:-8090}:80"
+    restart: unless-stopped
