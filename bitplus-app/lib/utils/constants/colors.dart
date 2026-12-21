@@ -14,6 +14,19 @@ class BColors {
   // Background colors
   static const Color light = Color(0xFFF6F6F6);
   static const Color dark = Color(0xFF272727);
+
+  // Dark theme surfaces: page, then cards on it, then boxes inside cards.
+  static const Color darkPage = Color(0xFF121418);
+  static const Color darkCard = Color(0xFF1E2127);
+  static const Color darkField = Color(0xFF2B2F37);
+  static const Color darkLine = Color(0xFF3A3F49);
+
+  /// The brand colour, lighter so that it reads on dark surfaces.
+  static const Color primaryOnDark = Color(0xFFFF7A5C);
+
+  // Secondary text
+  static const Color mutedOnLight = Color(0xFF5F6670);
+  static const Color mutedOnDark = Color(0xFFB0B6C1);
   static const Color primaryBackground = Color(0xFFF3F5FF);
 
   // Background Container colors

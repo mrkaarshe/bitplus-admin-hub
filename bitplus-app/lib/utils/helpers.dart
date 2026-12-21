@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// This file contains helper functions and properties
@@ -245,13 +246,13 @@ class Helper {
 
     // Extract components
     int day = dateTime.day;
-    String month = months[dateTime.month - 1]; // Get month name
+    String month = months[dateTime.month - 1].tr; // Get month name
     int year = dateTime.year;
     int hour = dateTime.hour;
     int minute = dateTime.minute;
 
     // Determine AM/PM
-    String period = hour >= 12 ? "PM" : "AM";
+    String period = hour >= 12 ? "PM".tr : "AM".tr;
     hour = hour % 12 == 0 ? 12 : hour % 12; // Convert to 12-hour format
 
     // Ensure minutes always have two digits

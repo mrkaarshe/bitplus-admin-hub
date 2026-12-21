@@ -5,6 +5,8 @@ import 'package:bitplus/utils/theme/widget_themes/chip_theme.dart';
 import 'package:bitplus/utils/theme/widget_themes/text_field_theme.dart';
 import 'package:bitplus/utils/theme/widget_themes/text_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import '../constants/colors.dart';
 import 'widget_themes/elevated_button_theme.dart';
 import 'widget_themes/outlined_button_theme.dart';
@@ -12,11 +14,33 @@ import 'widget_themes/outlined_button_theme.dart';
 class BAppTheme {
   BAppTheme._();
 
+  static const _storageKey = 'isDarkMode';
+
+  static ThemeMode get savedMode => (GetStorage().read(_storageKey) ?? false)
+      ? ThemeMode.dark
+      : ThemeMode.light;
+
+  /// Changes the theme and remembers it for the next start.
+  static void setDark(bool dark) {
+    GetStorage().write(_storageKey, dark);
+    Get.changeThemeMode(dark ? ThemeMode.dark : ThemeMode.light);
+  }
+
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     fontFamily: 'Poppins',
     disabledColor: BColors.grey,
     brightness: Brightness.light,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: BColors.primary,
+      primary: BColors.primary,
+      surface: BColors.white,
+      onSurface: BColors.dark,
+      onSurfaceVariant: BColors.mutedOnLight,
+      surfaceContainerHighest: BColors.grey,
+      outlineVariant: BColors.grey,
+    ),
+    hintColor: BColors.mutedOnLight,
     primaryColor: BColors.primary,
     textTheme: BTextTheme.lightTextTheme,
     chipTheme: BChipTheme.lightChipTheme,
@@ -46,11 +70,23 @@ class BAppTheme {
     fontFamily: 'Poppins',
     disabledColor: BColors.grey,
     brightness: Brightness.dark,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: BColors.primary,
+      brightness: Brightness.dark,
+      primary: BColors.primaryOnDark,
+      surface: BColors.darkCard,
+      onSurface: BColors.light,
+      onSurfaceVariant: BColors.mutedOnDark,
+      surfaceContainerHighest: BColors.darkField,
+      outlineVariant: BColors.darkLine,
+    ),
+    hintColor: BColors.mutedOnDark,
+    canvasColor: BColors.darkCard,
     primaryColor: BColors.primary,
     textTheme: BTextTheme.darkTextTheme,
     chipTheme: BChipTheme.darkChipTheme,
-    scaffoldBackgroundColor: Colors.blueGrey[900],
-    cardColor: BColors.dark,
+    scaffoldBackgroundColor: BColors.darkPage,
+    cardColor: BColors.darkCard,
     // Dark Theme - Card Theme
     // cardTheme: CardTheme(
     //   color: BColors.darkGrey, // Dark Background

@@ -63,7 +63,7 @@ class DashboardView extends GetView<DashboardController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Top Crypto Currencies",
+                    "Top Crypto Currencies".tr,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
@@ -83,7 +83,7 @@ class DashboardView extends GetView<DashboardController> {
                           itemCount: controller.topCurrencies.length,
                           itemBuilder: (context, index) {
                             if (controller.topCurrencies.isEmpty) {
-                              return Center(child: Text('No data available'));
+                              return Center(child: Text('No data available'.tr));
                             } else {
                               return Container(
                                 margin: EdgeInsets.only(bottom: 8),
@@ -103,6 +103,7 @@ class DashboardView extends GetView<DashboardController> {
                                 child: ListTile(
                                   onTap: () {},
                                   leading: CircleAvatar(
+                                    backgroundColor: Colors.transparent,
                                     backgroundImage: CachedNetworkImageProvider(
                                         controller.topCurrencies[index].image),
                                     radius: 24,
@@ -137,7 +138,7 @@ class DashboardView extends GetView<DashboardController> {
                                             .toUpperCase(),
                                         style: TextStyle(
                                             fontSize: 13,
-                                            color: Colors.grey[600]),
+                                            color: Theme.of(context).hintColor),
                                       ),
                                       Text(
                                         "${controller.topCurrencies[index].priceChangePercentage24H.toStringAsFixed(2)}%",
@@ -145,8 +146,8 @@ class DashboardView extends GetView<DashboardController> {
                                           color: controller.topCurrencies[index]
                                                       .priceChangePercentage24H >=
                                                   0
-                                              ? Colors.green
-                                              : Colors.red,
+                                              ? Colors.green[600]
+                                              : Colors.red[400],
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),

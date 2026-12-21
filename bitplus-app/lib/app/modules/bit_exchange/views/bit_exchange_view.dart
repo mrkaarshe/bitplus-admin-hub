@@ -38,11 +38,13 @@ class BitExchangeView extends GetView<BitExchangeController> {
                       bitExchangeController.update(),
                     },
                 decoration: InputDecoration(
-                    fillColor: Get.isDarkMode ? BColors.dark : BColors.white,
+                    fillColor: Theme.of(context).cardColor,
                     filled: true,
                     hintText: bitExchangeController.exchangeJson["to_number"],
                     label: Text(
-                        "To ${bitExchangeController.exchangeJson["to_name"]}"),
+                        "To @name".trParams({
+                      "name": "${bitExchangeController.exchangeJson["to_name"]}"
+                    })),
                     prefixIcon: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child:

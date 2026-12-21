@@ -4,9 +4,11 @@ import 'package:bitplus/app/modules/profile/views/update_profile.dart';
 import 'package:bitplus/utils/constants/colors.dart';
 import 'package:bitplus/utils/constants/image_strings.dart';
 import 'package:bitplus/utils/constants/sizes.dart';
+import 'package:bitplus/utils/theme/theme.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import 'package:bitplus/utils/translation/languages.dart';
 import 'package:get/get.dart';
 
 import '../controllers/profile_controller.dart';
@@ -45,8 +47,8 @@ class ProfileView extends GetView<ProfileController> {
                   withBackground: true,
                   backgroundColor: Colors.red,
                 ),
-                title: "Modify",
-                subtitle: "Tap to change your data",
+                title: "Modify".tr,
+                subtitle: "Tap to change your data".tr,
                 onTap: () {
                   print("OK");
                   showModalBottomSheet(
@@ -88,11 +90,10 @@ class ProfileView extends GetView<ProfileController> {
                           title: 'dark_mode_key'.tr,
                           subtitle: "light_key".tr,
                           trailing: Switch.adaptive(
-                            value: Get.isDarkMode,
+                            value: Theme.of(context).brightness ==
+                                Brightness.dark,
                             onChanged: (value) {
-                              Get.changeThemeMode(Get.isDarkMode
-                                  ? ThemeMode.light
-                                  : ThemeMode.dark);
+                              BAppTheme.setDark(value);
                             },
                           ),
                         ),
@@ -124,7 +125,7 @@ class ProfileView extends GetView<ProfileController> {
                             }).toList(),
                             onChanged: (LanguageModel? selectedLang) {
                               if (selectedLang != null) {
-                                Get.updateLocale(selectedLang.locale);
+                                AppLanguages.select(selectedLang);
                               }
                             },
                           ),
@@ -146,7 +147,7 @@ class ProfileView extends GetView<ProfileController> {
                               iconsColor: BColors.primary,
                               withBackground: true,
                               backgroundColor:
-                                  Get.isDarkMode ? BColors.dark : BColors.white,
+                                  Theme.of(context).cardColor,
                             ),
                             title: "support_key".tr,
                           ),

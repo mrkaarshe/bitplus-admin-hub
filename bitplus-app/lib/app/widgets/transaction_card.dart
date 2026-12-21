@@ -1,8 +1,6 @@
 import 'package:bitplus/app/data/bit_transaction_model.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
-import '../../utils/constants/colors.dart';
 import '../../utils/constants/image_strings.dart';
 import '../../utils/constants/sizes.dart';
 import '../../utils/helpers.dart';
@@ -17,7 +15,7 @@ class TransactionCard extends StatelessWidget {
     return Ink(
         padding: EdgeInsets.only(left: 14, right: 14, bottom: 10, top: 10),
         decoration: BoxDecoration(
-          color: Get.isDarkMode ? BColors.dark : BColors.white,
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(BSizes.borderRadiusMd),
         ),
         child: Row(
@@ -26,12 +24,12 @@ class TransactionCard extends StatelessWidget {
             Column(
               children: [
                 Container(
-                  margin: EdgeInsets.only(left: 0, right: 10),
+                  margin: EdgeInsetsDirectional.only(end: 10),
                   width: 60,
                   height: 40,
                   padding: EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                      color: Colors.grey[200],
+                      color: Theme.of(context).scaffoldBackgroundColor,
                       borderRadius: BorderRadius.circular(8)),
                   child: transaction.toExchange == "USD"
                       ? Image.asset(BImages.usdLogo)
@@ -40,7 +38,7 @@ class TransactionCard extends StatelessWidget {
                 //     SizedBox(height: 10),
                 //   Container(margin: EdgeInsets.only(left: 0,right: 10),width: 50,height: 40,
                 // padding: EdgeInsets.all(4),
-                // decoration: BoxDecoration(color: Colors.grey[200],borderRadius: BorderRadius.circular(8)),
+                // decoration: BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor,borderRadius: BorderRadius.circular(8)),
 
                 // child:transaction.toExchange=="USD"? Image.asset(BImages.usdLogo):Image.asset(BImages.usdtLogo),),
               ],

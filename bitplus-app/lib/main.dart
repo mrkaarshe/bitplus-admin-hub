@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'app/routes/app_pages.dart';
 import 'utils/theme/theme.dart';
+import 'utils/translation/languages.dart';
 import 'utils/translation/translation_file.dart';
 
 Future<void> updateTheFunctions() async {
@@ -82,12 +83,11 @@ void main() async {
   }
   await GetStorage.init();
 
-  bool isDarkMode = GetStorage().read('isDarkMode') ?? false;
   runApp(GetMaterialApp(
       title: "BitPlus",
       initialRoute: AppPages.INITIAL,
-      locale: Locale('en', 'US'),
-      themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      locale: AppLanguages.savedLocale,
+      themeMode: BAppTheme.savedMode,
       theme: BAppTheme.lightTheme,
       darkTheme: BAppTheme.darkTheme,
       translations: TranslationFile(),

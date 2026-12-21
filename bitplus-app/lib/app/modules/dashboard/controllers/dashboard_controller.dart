@@ -17,7 +17,7 @@ class DashboardController extends GetxController {
             .map((e) => CryptoInfoModel.fromJson(e))
             .toList();
       } else {
-        Get.snackbar("Error", "Failed to load data");
+        Get.snackbar("Error".tr, "Failed to load data".tr);
       }
       isLoading = false;
       update();

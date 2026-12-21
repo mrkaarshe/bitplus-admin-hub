@@ -1,7 +1,6 @@
 import 'package:bitplus/app/data/payment_gateway_model.dart';
 import 'package:bitplus/app/routes/app_pages.dart';
 import 'package:bitplus/app/widgets/payment_gateway_tile.dart';
-import 'package:bitplus/utils/constants/colors.dart';
 import 'package:bitplus/utils/constants/image_strings.dart';
 import 'package:bitplus/utils/constants/sizes.dart';
 import 'package:bitplus/utils/messages.dart';
@@ -27,7 +26,7 @@ class BitCheckoutView extends GetView<BitCheckoutController> {
               },
               icon: Icon(
                 Icons.arrow_back,
-                color: Get.isDarkMode ? Colors.white : Colors.black,
+                color: Theme.of(context).colorScheme.onSurface,
               )),
           actions: [
             IconButton(
@@ -99,12 +98,14 @@ class BitCheckoutView extends GetView<BitCheckoutController> {
                 maxLines: null,
                 controller: bitCheckoutController.fromNumberController,
                 decoration: InputDecoration(
-                  fillColor: Get.isDarkMode ? BColors.dark : BColors.white,
+                  fillColor: Theme.of(context).cardColor,
                   filled: true,
                   hintText:
                       bitCheckoutController.createdBitTransaction.fromNumber,
                   label: Text(
-                      "From :${bitCheckoutController.createdBitTransaction.fromName}"),
+                      "From :@name".trParams({
+                    "name": bitCheckoutController.createdBitTransaction.fromName
+                  })),
                   prefixIcon: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: bitCheckoutController
@@ -142,8 +143,11 @@ class BitCheckoutView extends GetView<BitCheckoutController> {
       return;
     }
     await Clipboard.setData(ClipboardData(text: gateway.number));
-    showSuccess("Copied ${gateway.number}. Send exactly "
-        "${PaymentGatewayModel.formatAmount(amount)} ${gateway.paymentType}.");
+    showSuccess("Copied @number. Send exactly @amount @currency.".trParams({
+      "number": gateway.number,
+      "amount": PaymentGatewayModel.formatAmount(amount),
+      "currency": gateway.paymentType,
+    }));
   }
 
   Future<void> callSupport() async {
@@ -270,7 +274,7 @@ class BitCheckoutView extends GetView<BitCheckoutController> {
       children: [
         Icon(icon, size: 24, color: Colors.white),
         SizedBox(width: 10),
-        Text(text,
+        Text(text.tr,
             style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,

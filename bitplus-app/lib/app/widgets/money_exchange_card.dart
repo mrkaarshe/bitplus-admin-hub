@@ -1,5 +1,4 @@
 import 'package:bitplus/app/modules/bit_exchange/controllers/bit_exchange_controller.dart';
-import 'package:bitplus/utils/constants/colors.dart';
 import 'package:bitplus/utils/constants/image_strings.dart';
 import 'package:bitplus/utils/constants/sizes.dart';
 import 'package:bitplus/utils/helpers.dart';
@@ -18,11 +17,13 @@ class ExchangeMoneyCard extends StatelessWidget {
         return Ink(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Get.isDarkMode ? BColors.dark : BColors.white,
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(BSizes.borderRadiusMd),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.3),
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.transparent
+                    : Colors.grey.withOpacity(0.3),
                 spreadRadius: 2,
                 blurRadius: 10,
                 offset: const Offset(0, 5),
@@ -106,7 +107,7 @@ class ExchangeMoneyCard extends StatelessWidget {
                         .formatCurrency(controller.exchangeJson["balance"])
                         .toString())
                 : controller.amountController,
-            style: !isFrom ? TextStyle(color: Colors.grey) : null,
+            style: !isFrom ? TextStyle(color: Get.theme.hintColor) : null,
             enabled: isFrom, // Disable the "to_exchange" field
             onChanged: isFrom
                 ? (value) {

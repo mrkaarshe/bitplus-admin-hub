@@ -25,7 +25,7 @@ class BOutlinedButtonTheme {
     style: OutlinedButton.styleFrom(      
       elevation: 0,
       foregroundColor: BColors.light,
-      side: const BorderSide(color: BColors.borderPrimary),
+      side: const BorderSide(color: BColors.darkLine),
       padding: const EdgeInsets.symmetric(vertical: BSizes.buttonHeight, horizontal: 20),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(BSizes.buttonRadius)),
       textStyle: const TextStyle(fontSize: 16, color: BColors.textWhite, fontWeight: FontWeight.w600, fontFamily: 'Poppins'),

@@ -91,7 +91,7 @@ class BitTransactionView extends GetView<BitTransactionController> {
                         child: Row(
                           children: [
                             ...controller.status.map((ss) => Padding(
-                                  padding: const EdgeInsets.only(right: 10),
+                                  padding: const EdgeInsetsDirectional.only(end: 10),
                                   child: InkWell(
                                     onTap: () {
                                       controller.filterTransaction(ss);
@@ -117,7 +117,7 @@ class BitTransactionView extends GetView<BitTransactionController> {
                       : controller.filtredTransactions.isEmpty
                           ? Center(
                               child: Text(
-                                controller.error ?? "No transactions found",
+                                (controller.error ?? "No transactions found").tr,
                                 style: TextStyle(fontSize: 16),
                               ),
                             )
@@ -182,7 +182,7 @@ Widget buttonContent(IconData icon, String text) {
     children: [
       Icon(icon, size: 24, color: Colors.white),
       SizedBox(width: 10),
-      Text(text,
+      Text(text.tr,
           style: const TextStyle(
               fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
     ],
@@ -235,32 +235,32 @@ void showBitTransactionDetail(
 
               /// Transaction Info
               SizedBox(height: 10),
-              _buildDetailRow("Transaction ID  :  ", transaction.name),
-              _buildDetailRow("Status", transaction.exchangeStatus,
+              _buildDetailRow("${"Transaction ID".tr}  :  ", transaction.name),
+              _buildDetailRow("Status".tr, transaction.exchangeStatus,
                   isStatus: true),
               Divider(),
 
               /// Sender & Receiver Info
-              _buildSectionTitle("From"),
-              _buildDetailRow("Name       :  ", transaction.fromName),
-              _buildDetailRow("Number   :  ", transaction.fromNumber),
-              _buildDetailRow("Network   : ", transaction.fromNetwork ?? "-"),
+              _buildSectionTitle("From".tr),
+              _buildDetailRow("${"Name".tr}       :  ", transaction.fromName),
+              _buildDetailRow("${"Number".tr}   :  ", transaction.fromNumber),
+              _buildDetailRow("${"Network".tr}   : ", transaction.fromNetwork ?? "-"),
               Divider(),
 
-              _buildSectionTitle("To"),
-              _buildDetailRow("Name       :  ", transaction.toName),
-              _buildDetailRow("Number   :  ", transaction.toNumber),
-              _buildDetailRow("Network   : ", transaction.toNetwork ?? "-"),
+              _buildSectionTitle("To".tr),
+              _buildDetailRow("${"Name".tr}       :  ", transaction.toName),
+              _buildDetailRow("${"Number".tr}   :  ", transaction.toNumber),
+              _buildDetailRow("${"Network".tr}   : ", transaction.toNetwork ?? "-"),
               Divider(),
 
               /// Transaction Amounts
-              _buildSectionTitle("Amount Details"),
+              _buildSectionTitle("Amount Details".tr),
               buildDetailRowAmount(
-                  "Amount", Helper().formatCurrency(transaction.amount)),
+                  "Amount".tr, Helper().formatCurrency(transaction.amount)),
               buildDetailRowAmount(
-                  "Service Fee", "% ${transaction.rate.toStringAsFixed(2)}"),
+                  "Service Fee".tr, "% ${transaction.rate.toStringAsFixed(2)}"),
               buildDetailRowAmount(
-                  "Balance", "\$${transaction.balance.toStringAsFixed(2)}"),
+                  "Balance".tr, "\$${transaction.balance.toStringAsFixed(2)}"),
               Divider(),
 
               /// Action Button

@@ -8,7 +8,7 @@ money out.
 | [bitplus-app](bitplus-app) | Customer app (Flutter: Android APK and web) | http://localhost:8090 |
 | [backend](backend) | API and database (Go, PostgreSQL) | http://localhost:8080 |
 | [admin-hub](admin-hub) | Admin hub for staff (React) | http://localhost:3000 |
-| [landing-page](landing-page) | Public page that explains BitPlus to customers | http://localhost:8000 |
+| [landing-page](landing-page) | Public page for customers, with the APK download (Next.js) | http://localhost:8000 |
 
 ```
 customer → bitplus-app ─┐
@@ -35,7 +35,7 @@ and can be deployed separately.
 
 ## Before going live
 
-- Put HTTPS in front of every part, and set `API_URL`, `APP_URL` and `CORS_ORIGIN` to the real addresses.
+- Put HTTPS in front of every part, and set `API_URL`, `APP_URL`, `APK_URL` and `CORS_ORIGIN` to the real addresses.
 - Keep `SEED_DEMO=false`, and deposit the real opening balance in *Accounts*.
 - Enter your own gateway numbers and dial scripts in *Rates & config*.
 - Back up the database.

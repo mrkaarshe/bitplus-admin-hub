@@ -14,9 +14,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       centerTitle: true,
       elevation: 2,
-      shadowColor: Colors.grey.shade100,
+      shadowColor: Colors.black26,
       leadingWidth: 64,
-      title: Image.asset(BImages.logo, width: 100),
+      title: Image.asset(BImages.logo,
+          width: 100,
+          // The logo has white and dark red parts; one colour reads on both themes.
+          color: Theme.of(context).brightness == Brightness.light
+              ? BColors.primary
+              : BColors.primaryOnDark),
       leading: Padding(
         padding: const EdgeInsets.only(left: 20),
         child: CircleAvatar(

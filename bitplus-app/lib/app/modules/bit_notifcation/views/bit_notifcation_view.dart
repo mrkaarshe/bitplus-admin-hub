@@ -1,5 +1,4 @@
 import 'package:bitplus/app/data/app_notification_model.dart';
-import 'package:bitplus/utils/constants/colors.dart';
 import 'package:bitplus/utils/constants/sizes.dart';
 import 'package:bitplus/utils/helpers.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +15,7 @@ class BitNotifcationView extends GetView<BitNotifcationController> {
       builder: (controller) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Notifcation History'),
+            title: Text('Notifcation History'.tr),
             centerTitle: true,
             actions: [
               IconButton(onPressed: ()async{
@@ -55,10 +54,10 @@ class NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return  Container(
       padding: EdgeInsets.only(bottom: 10),
-      child: ListTile(tileColor: Get.isDarkMode?BColors.dark: BColors.white,
+      child: ListTile(tileColor: Theme.of(context).cardColor,
         leading: Icon(Icons.notifications_active_outlined,size: 25,),
-        title: Text(notification.title),
-        subtitle: Text(notification.body),
+        title: Text(notification.title.tr),
+        subtitle: Text(notification.body.tr),
         trailing: Column(
           crossAxisAlignment:CrossAxisAlignment.end,
           children: [

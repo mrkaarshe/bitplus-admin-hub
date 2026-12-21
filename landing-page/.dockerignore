@@ -2,7 +2,7 @@
 .env
 .env.*
 node_modules
-dev-server.mjs
+.next
 Dockerfile
 docker-compose.yml
 .dockerignore

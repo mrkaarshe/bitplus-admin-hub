@@ -46,6 +46,9 @@ class PaymentGatewayTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final green = Theme.of(context).brightness == Brightness.dark
+        ? const Color(0xFF66BB6A)
+        : BColors.success;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Stack(
@@ -57,14 +60,14 @@ class PaymentGatewayTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
                   color: isSelected
-                      ? BColors.success.withOpacity(0.8)
-                      : Colors.grey.withOpacity(0.2),
+                      ? green
+                      : Theme.of(context).colorScheme.outlineVariant,
                 ),
-                color: Get.isDarkMode ? BColors.dark : BColors.white,
+                color: Theme.of(context).cardColor,
                 boxShadow: isSelected
                     ? [
                         BoxShadow(
-                          color: BColors.grey.withOpacity(0.1),
+                          color: Colors.black.withOpacity(0.06),
                           spreadRadius: 2,
                           blurRadius: 8,
                           offset: const Offset(0, 4),
@@ -78,11 +81,16 @@ class PaymentGatewayTile extends StatelessWidget {
                   payment.gateway,
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: isSelected ? BColors.success : null,
+                      color: isSelected ? green : null,
                       fontSize: isSelected ? 18 : null),
                 ),
                 subtitle: Text(
                   payment.instructions(amount),
+                  // Codes such as *712*...# must not be reordered in Arabic.
+                  textDirection: TextDirection.ltr,
+                  textAlign: Directionality.of(context) == TextDirection.rtl
+                      ? TextAlign.right
+                      : TextAlign.left,
                   style: TextStyle(fontSize: isSelected ? 15 : null),
                 ),
                 trailing: IconButton(
@@ -92,7 +100,7 @@ class PaymentGatewayTile extends StatelessWidget {
                       showSuccess("copied_to_clipboard_key".tr);
                     },
                     icon: Icon(Iconsax.copy,
-                        color: isSelected ? BColors.success : Colors.grey)),
+                        color: isSelected ? green : Theme.of(context).hintColor)),
               ),
             ),
           ),
@@ -102,7 +110,7 @@ class PaymentGatewayTile extends StatelessWidget {
               right: 4,
               child: Icon(
                 Icons.check_circle,
-                color: BColors.success,
+                color: green,
                 size: 24,
               ),
             ),

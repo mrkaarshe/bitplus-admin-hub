@@ -6,16 +6,14 @@ import 'package:bitplus/app/modules/profile/views/update_profile.dart';
 import 'package:bitplus/app/routes/app_pages.dart';
 import 'package:bitplus/app/services/api_service.dart';
 import 'package:bitplus/app/services/auth_service.dart';
+import 'package:bitplus/utils/constants/colors.dart';
 import 'package:bitplus/utils/messages.dart';
 import 'package:flutter/material.dart';
+import 'package:bitplus/utils/translation/languages.dart';
 import 'package:get/get.dart';
 
 class ProfileController extends GetxController {
-  final List<LanguageModel> languages = [
-    LanguageModel("English", "en", const Locale('en', 'US'), "🇬🇧"),
-    LanguageModel("Somali", "so", const Locale('en', 'SO'), "🇸🇴"),
-    LanguageModel("Arabic", "ar", const Locale('ar', 'AR'), "🇸🇦"),
-  ];
+  final List<LanguageModel> languages = AppLanguages.all;
   UserProfile? currentUser;
   final formKey = GlobalKey<FormState>();
   BitPlusConfigModel? bitPlusConfig;
@@ -54,11 +52,11 @@ class ProfileController extends GetxController {
           child: Container(
             padding: const EdgeInsets.all(16.0), // Adjust padding as needed
             decoration: BoxDecoration(
-              color: Colors.white, // Set the background color
+              color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(8.0), // Add rounded corners
             ),
             child: const CircularProgressIndicator(
-              color: Colors.blue,
+              color: BColors.primary,
             ),
           ),
         );

@@ -2,7 +2,9 @@ import 'package:bitplus/app/data/langauge_model.dart';
 import 'package:bitplus/app/routes/app_pages.dart';
 import 'package:bitplus/utils/constants/image_strings.dart';
 import 'package:bitplus/utils/constants/sizes.dart';
+import 'package:bitplus/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:bitplus/utils/translation/languages.dart';
 import 'package:get/get.dart';
 import '../controllers/start_up_page_controller.dart';
 
@@ -19,7 +21,7 @@ class StartUpPageView extends GetView<StartUpPageController> {
             Container(
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(Get.isDarkMode
+                  image: AssetImage(Theme.of(context).brightness == Brightness.dark
                       ? BImages.onBoardingImage1
                       : BImages.onBoardingImage2),
                   fit: BoxFit.cover,
@@ -45,6 +47,7 @@ class StartUpPageView extends GetView<StartUpPageController> {
                     // Logo or App Name
                     Text(
                       "BitPlus,\nExchange",
+                      textDirection: TextDirection.ltr,
                       style: TextStyle(
                         color: Colors.white,
                         textBaseline: TextBaseline.alphabetic,
@@ -56,7 +59,7 @@ class StartUpPageView extends GetView<StartUpPageController> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      "Safe, Fast & Trusted Crypto Exchange",
+                      "Safe, Fast & Trusted Crypto Exchange".tr,
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 16,
@@ -130,7 +133,7 @@ class StartUpPageView extends GetView<StartUpPageController> {
                             }).toList(),
                             onChanged: (LanguageModel? selectedLang) {
                               if (selectedLang != null) {
-                                Get.updateLocale(selectedLang.locale);
+                                AppLanguages.select(selectedLang);
                               }
                             },
                           ),
@@ -139,14 +142,13 @@ class StartUpPageView extends GetView<StartUpPageController> {
                         // Theme Toggle
                         IconButton(
                           onPressed: () async {
-                            print(Get.isDarkMode);
-                            Get.changeThemeMode(Get.isDarkMode
-                                ? ThemeMode.light
-                                : ThemeMode.dark);
+                            BAppTheme.setDark(
+                                Theme.of(context).brightness !=
+                                    Brightness.dark);
                             controller.update();
                           },
                           icon: Icon(
-                              Get.isDarkMode ? Icons.brightness_6 : Icons.sunny,
+                              Theme.of(context).brightness == Brightness.dark ? Icons.brightness_6 : Icons.sunny,
                               color: Colors.white),
                         ),
                       ],

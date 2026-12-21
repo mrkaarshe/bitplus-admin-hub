@@ -15,8 +15,8 @@ class BBottomSheetTheme {
 
   static BottomSheetThemeData darkBottomSheetTheme = BottomSheetThemeData(
     showDragHandle: true,
-    backgroundColor: BColors.black,
-    modalBackgroundColor: BColors.black,
+    backgroundColor: BColors.darkCard,
+    modalBackgroundColor: BColors.darkCard,
     constraints: const BoxConstraints(minWidth: double.infinity),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
   );

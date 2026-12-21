@@ -19,9 +19,9 @@ class BAppBarTheme{
     elevation: 0,
     centerTitle: false,
     scrolledUnderElevation: 0,
-    backgroundColor: BColors.dark,
+    backgroundColor: BColors.darkCard,
     surfaceTintColor: Colors.transparent,
-    iconTheme: IconThemeData(color:BColors.black, size: BSizes.iconMd),
+    iconTheme: IconThemeData(color: BColors.white, size: BSizes.iconMd),
     actionsIconTheme: IconThemeData(color: BColors.white, size: BSizes.iconMd),
     titleTextStyle: TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600, color: BColors.white, fontFamily: 'Poppins'),
   );

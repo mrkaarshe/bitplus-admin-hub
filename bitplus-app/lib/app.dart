@@ -55,24 +55,30 @@ class App extends GetView<BottomNavigationController> {
             return  AnimatedNotchBottomBar(
               notchBottomBarController: controller.notchController,
               
-              elevation: 0,color: Theme.of(context).cardColor,
+              elevation: 0,
+              color: Theme.of(context).cardColor,
+              notchColor: Theme.of(context).brightness == Brightness.dark
+                  ? BColors.darkField
+                  : BColors.white,
+              itemLabelStyle: TextStyle(
+                  fontSize: 12, color: Theme.of(context).colorScheme.onSurface),
               onTap: (index) => controller.changeSelectedPage(index),
 
-              bottomBarItems: const [
+              bottomBarItems: [
                 BottomBarItem(
-                  inActiveItem: Icon(Iconsax.rulerpen),
-                  activeItem: Icon(Iconsax.rulerpen, color: BColors.primary),
-                  itemLabel: 'Dashboard',
+                  inActiveItem: const Icon(Iconsax.rulerpen),
+                  activeItem: const Icon(Iconsax.rulerpen, color: BColors.primary),
+                  itemLabel: 'dashboard_key'.tr,
                 ),
                 BottomBarItem(
-                  inActiveItem: Icon(Iconsax.trade),
-                  activeItem: Icon(Iconsax.trade, color: BColors.primary),
-                  itemLabel: 'Transactions',
+                  inActiveItem: const Icon(Iconsax.trade),
+                  activeItem: const Icon(Iconsax.trade, color: BColors.primary),
+                  itemLabel: 'Transactions'.tr,
                 ),
                 BottomBarItem(
-                  inActiveItem: Icon(Iconsax.profile_circle),
-                  activeItem: Icon(Iconsax.profile_circle, color: BColors.primary),
-                  itemLabel: 'Profile',
+                  inActiveItem: const Icon(Iconsax.profile_circle),
+                  activeItem: const Icon(Iconsax.profile_circle, color: BColors.primary),
+                  itemLabel: 'profile_key'.tr,
                 ),
               ], 
               kIconSize: 22,

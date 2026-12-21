@@ -61,9 +61,9 @@ class LoginView extends GetView<LoginController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // Welcome Text
-                        const Text(
-                          'Welcome To',
-                          style: TextStyle(
+                        Text(
+                          'welcome_to_key'.tr,
+                          style: const TextStyle(
                               fontSize: 25, fontWeight: FontWeight.bold),
                           textAlign: TextAlign.center,
                         ),
@@ -76,110 +76,115 @@ class LoginView extends GetView<LoginController> {
                         const SizedBox(height: 20),
 
                         // Phone Number Field
-                        IntlPhoneField(
-                          initialCountryCode: 'SO',
-                          disableLengthCheck: true,
-                          countries: [
-                            Country(
-                              name: "Somalia",
-                              nameTranslations: {
-                                "sk": "Somálsko",
-                                "se": "Somália",
-                                "pl": "Somalia",
-                                "no": "Somalia",
-                                "ja": "ソマリア",
-                                "it": "Somalia",
-                                "zh": "索马里",
-                                "nl": "Somalië",
-                                "de": "Somalia",
-                                "fr": "Somalie",
-                                "es": "Somalia",
-                                "en": "Somalia",
-                                "pt_BR": "Somália",
-                                "sr-Cyrl": "Сомалија",
-                                "sr-Latn": "Somalija",
-                                "zh_TW": "索馬利亞",
-                                "tr": "Somali",
-                                "ro": "Somalia",
-                                "ar": "الصومال",
-                                "fa": "سومالی",
-                                "yue": "索馬里"
-                              },
-                              flag: "🇸🇴",
-                              code: "SO",
-                              dialCode: "252",
-                              minLength: 8,
-                              maxLength: 8,
-                            ),
-                            Country(
-                              name: "Kenya",
-                              nameTranslations: {
-                                "sk": "Keňa",
-                                "se": "Kenia",
-                                "pl": "Kenia",
-                                "no": "Kenya",
-                                "ja": "ケニア",
-                                "it": "Kenya",
-                                "zh": "肯尼亚",
-                                "nl": "Kenia",
-                                "de": "Kenia",
-                                "fr": "Kenya",
-                                "es": "Kenia",
-                                "en": "Kenya",
-                                "pt_BR": "Quênia",
-                                "sr-Cyrl": "Кенија",
-                                "sr-Latn": "Kenija",
-                                "zh_TW": "肯亞",
-                                "tr": "Kenya",
-                                "ro": "Kenya",
-                                "ar": "كينيا",
-                                "fa": "كنيا",
-                                "yue": "肯雅"
-                              },
-                              flag: "🇰🇪",
-                              code: "KE",
-                              dialCode: "254",
-                              minLength: 10,
-                              maxLength: 10,
-                            ),
-                          ],
-                          validator: (value) {
-                            if (value == null || value.number.isEmpty) {
-                              return 'Phone number is required';
-                            } else if (value.number.length < 7) {
-                              return 'Phone number is not valid';
-                            }
-                            return null;
-                          },
-                          onChanged: (phone) async {
-                            if (phone.number.length > 6) {
-                              controller.loginBodyJson['usr'] =
-                                  phone.completeNumber;
-                              controller.update();
-                              await controller
-                                  .checkUserExists(phone.completeNumber);
-                            }
-                          },
-                          decoration: InputDecoration(
-                            hintText: "6xxxxxx",
-                            suffixIcon: controller.checkingUser
-                                ? const Padding(
-                                    padding: EdgeInsets.all(16.0),
-                                    child: SizedBox(
-                                      width: 27,
-                                      height: 27,
-                                      child: CircularProgressIndicator(
-                                          strokeWidth: 2),
+                        // Phone numbers read left to right in every language.
+                        Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: IntlPhoneField(
+                            initialCountryCode: 'SO',
+                            invalidNumberMessage: 'Phone number is not valid'.tr,
+                            disableLengthCheck: true,
+                            countries: [
+                              Country(
+                                name: "Somalia",
+                                nameTranslations: {
+                                  "sk": "Somálsko",
+                                  "se": "Somália",
+                                  "pl": "Somalia",
+                                  "no": "Somalia",
+                                  "ja": "ソマリア",
+                                  "it": "Somalia",
+                                  "zh": "索马里",
+                                  "nl": "Somalië",
+                                  "de": "Somalia",
+                                  "fr": "Somalie",
+                                  "es": "Somalia",
+                                  "en": "Somalia",
+                                  "pt_BR": "Somália",
+                                  "sr-Cyrl": "Сомалија",
+                                  "sr-Latn": "Somalija",
+                                  "zh_TW": "索馬利亞",
+                                  "tr": "Somali",
+                                  "ro": "Somalia",
+                                  "ar": "الصومال",
+                                  "fa": "سومالی",
+                                  "yue": "索馬里"
+                                },
+                                flag: "🇸🇴",
+                                code: "SO",
+                                dialCode: "252",
+                                minLength: 8,
+                                maxLength: 8,
+                              ),
+                              Country(
+                                name: "Kenya",
+                                nameTranslations: {
+                                  "sk": "Keňa",
+                                  "se": "Kenia",
+                                  "pl": "Kenia",
+                                  "no": "Kenya",
+                                  "ja": "ケニア",
+                                  "it": "Kenya",
+                                  "zh": "肯尼亚",
+                                  "nl": "Kenia",
+                                  "de": "Kenia",
+                                  "fr": "Kenya",
+                                  "es": "Kenia",
+                                  "en": "Kenya",
+                                  "pt_BR": "Quênia",
+                                  "sr-Cyrl": "Кенија",
+                                  "sr-Latn": "Kenija",
+                                  "zh_TW": "肯亞",
+                                  "tr": "Kenya",
+                                  "ro": "Kenya",
+                                  "ar": "كينيا",
+                                  "fa": "كنيا",
+                                  "yue": "肯雅"
+                                },
+                                flag: "🇰🇪",
+                                code: "KE",
+                                dialCode: "254",
+                                minLength: 10,
+                                maxLength: 10,
+                              ),
+                            ],
+                            validator: (value) {
+                              if (value == null || value.number.isEmpty) {
+                                return 'Phone number is required'.tr;
+                              } else if (value.number.length < 7) {
+                                return 'Phone number is not valid'.tr;
+                              }
+                              return null;
+                            },
+                            onChanged: (phone) async {
+                              if (phone.number.length > 6) {
+                                controller.loginBodyJson['usr'] =
+                                    phone.completeNumber;
+                                controller.update();
+                                await controller
+                                    .checkUserExists(phone.completeNumber);
+                              }
+                            },
+                            decoration: InputDecoration(
+                              hintText: "6xxxxxx",
+                              suffixIcon: controller.checkingUser
+                                  ? const Padding(
+                                      padding: EdgeInsets.all(16.0),
+                                      child: SizedBox(
+                                        width: 27,
+                                        height: 27,
+                                        child: CircularProgressIndicator(
+                                            strokeWidth: 2),
+                                      ),
+                                    )
+                                  : Icon(
+                                      controller.userExists == true
+                                          ? Icons.check_circle
+                                          : Icons.check_circle,
+                                      color: controller.userExists == true
+                                          ? Colors.green
+                                          : Colors.grey,
                                     ),
-                                  )
-                                : Icon(
-                                    controller.userExists == true
-                                        ? Icons.check_circle
-                                        : Icons.check_circle,
-                                    color: controller.userExists == true
-                                        ? Colors.green
-                                        : Colors.grey,
-                                  ),
+                            ),
                           ),
                         ),
 
@@ -189,9 +194,9 @@ class LoginView extends GetView<LoginController> {
                         TextFormField(
                           obscureText: controller.passwordIsHidden,
                           validator: (value) =>
-                              value!.isEmpty ? 'Pin is required' : null,
+                              value!.isEmpty ? 'Pin is required'.tr : null,
                           decoration: InputDecoration(
-                            labelText: "Pin",
+                            labelText: "Pin".tr,
                             prefixIcon: const Icon(Icons.lock_outline),
                             suffixIcon: IconButton(
                               onPressed: controller.hidePassword,
@@ -213,7 +218,7 @@ class LoginView extends GetView<LoginController> {
                               onPressed: () {
                                 // Get.toNamed('/forgot-password');
                               },
-                              child: const Text("Forgot Password?"),
+                              child: Text("Forgot Password?".tr),
                             ),
                           ],
                         ),

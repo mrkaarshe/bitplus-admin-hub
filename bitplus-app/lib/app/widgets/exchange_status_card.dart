@@ -1,5 +1,6 @@
 import 'package:bitplus/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 
 class ExchangeStatusCard extends StatelessWidget {
   const ExchangeStatusCard(
@@ -15,11 +16,12 @@ class ExchangeStatusCard extends StatelessWidget {
             color: selected
                 ? BColors.primary
                 : Theme.of(context).cardColor,
-            border: Border.all(color: Colors.grey, width: 0.2),
+            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant,
+                width: 1),
             borderRadius: BorderRadius.circular(4)),
         padding: const EdgeInsets.only(left: 10, right: 10, bottom: 4, top: 4),
         child: Center(
-          child: Text('$status',
+          child: Text(status.tr,
               style: TextStyle(
                   fontSize: 15, color: selected ? Colors.white : null)),
         )

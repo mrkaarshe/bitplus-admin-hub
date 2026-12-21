@@ -58,19 +58,19 @@ class _MyWidgetState extends State<OnBoardingView> {
               children: [
                 OnBoardingPage(
                     image: BImages.onBoardingImage1,
-                    title: "Exchange Instantly",
+                    title: "Exchange Instantly".tr,
                     subTitle:
-                        "Convert USD to USDT and vice versa in seconds with real-time rates and zero hassle."),
+                        "Convert USD to USDT and vice versa in seconds with real-time rates and zero hassle.".tr),
                 OnBoardingPage(
                     image: BImages.onBoardingImage4,
-                    title: "Secure & Reliable",
+                    title: "Secure & Reliable".tr,
                     subTitle:
-                        "Your funds and data are protected with top-notch security protocols and encryption."),
+                        "Your funds and data are protected with top-notch security protocols and encryption.".tr),
                 OnBoardingPage(
                     image: BImages.onBoardingImage3,
-                    title: "Built for Somalia",
+                    title: "Built for Somalia".tr,
                     subTitle:
-                        "Fast, easy, and local. BitPlus is made for crypto users across Somalia and beyond."),
+                        "Fast, easy, and local. BitPlus is made for crypto users across Somalia and beyond.".tr),
               ],
             ),
           ),
@@ -89,7 +89,7 @@ class _MyWidgetState extends State<OnBoardingView> {
                     onDotClicked: dotNavigationClick,
                     effect: ExpandingDotsEffect(
                         activeDotColor:
-                            Get.isDarkMode ? BColors.white : BColors.primary,
+                            Theme.of(context).colorScheme.primary,
                         dotHeight: 6),
                   ),
                   ElevatedButton(
